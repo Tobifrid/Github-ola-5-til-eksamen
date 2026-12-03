@@ -26,3 +26,12 @@ nohup: ignoring input
 [1] 572
 2026-11-29 11:31:49 | Indsat: 48 forhandlere, 567 biler, 572 priser 
 2026-11-29 11:31:49 | Slut 
+2026-12-03 06:00:02 | Start 
+2026-12-03 06:05:19 | Hentet 1579 bilkort fra 53 sider 
+2026-12-03 06:05:20 | Nye: 115 | Ændrede: 164 | Solgte: 89 
+[1] TRUE
+[1] 11
+[1] 115
+[1] 368
+2026-12-03 06:15:28 | Indsat: 11 forhandlere, 115 biler, 368 priser 
+2026-12-03 06:15:28 | Slut 
