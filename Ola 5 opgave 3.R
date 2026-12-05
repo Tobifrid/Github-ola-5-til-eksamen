@@ -74,8 +74,8 @@ bp <- barplot(andele,
               ylim = c(0, max(andele) * 1.2),
               ylab = "Andel af virksomheder (%)",
               main = "Hvordan ser du mulighederne for at låne penge\ntil din virksomhed?",
-              sub  = paste0("Svar fra ", format(sum(antal), big.mark = "."),
-                            " virksomheder"))
+              sub  = paste0("Svar fra ", format(sum(antal), big.mark = "."), " af ", format(nrow(df), big.mark = "."),
+                            " virksomheder. De ", sum(is.na(df$laan)), ", der svarede \"Ved ikke\", er ikke med."))
 text(bp, andele, labels = paste0(andele, " %"), pos = 3)   # tal over søjlerne
 
 # Andel der ser gode eller meget gode muligheder
@@ -122,11 +122,12 @@ summary(df[, c("soliditet", "afkast", "ansatte", "balance")])
 
 # Datasæt til modellen: kun rækker, hvor alle variable er udfyldt
 vars <- c("laan", "soliditet", "afkast", "ansatte", "balance", "branche")
+#?complete.cases
 model_df <- df[complete.cases(df[, vars]), vars]
 nrow(model_df)
 
 # Antal ansatte og balance er meget skævt fordelt, så vi bruger log.
-# Én enhed mere i log = ca. 2,7 gange så mange ansatte / så stor en balance.
+# Én enhed mere i log = ca. 2,7 gange så mange ansatte og 2,7 gange så stor en balance.
 model_df$log_ansatte <- log(model_df$ansatte)
 model_df$log_balance <- log(model_df$balance)
 
@@ -160,7 +161,7 @@ cor(model_df$log_balance, model_df$log_ansatte)
 
 # Nulmodel: kun tærskler, ingen forklarende variable (til sammenligning)
 m0 <- clm(laan ~ 1, data = model_df, link = "logit")
-
+summary(m0)
 # Vores model
 m1 <- clm(laan ~ soliditet + afkast + log_ansatte + log_balance + branche,
           data = model_df, link = "logit")
@@ -230,31 +231,31 @@ max(prop.table(table(model_df$laan)))   # baseline: gæt altid den største kate
 # Opgave 3.3 - Illustration af en forklarende variabel mod spørgsmålet
 ##############################################################################
 
-# Vi illustrerer størrelse målt ved antal ansatte, fordi det er let at forstå,
-# og det hænger tæt sammen med balancen (korrelation 0,86), som har størst
-# effekt i modellen. Antal ansatte er et tal, så det deles i fire grupper med cut().
+# Vi illustrerer balancen, fordi den har størst effekt i modellen (OR 3,01).
+# Balancen er et tal (i 1.000 kr), så den deles i fire grupper med cut():
+# 0-5 mio., 5-20 mio., 20-100 mio. og over 100 mio. kr.
 
-model_df$stoerrelse <- cut(model_df$ansatte,
-                           breaks = c(4, 9, 19, 49, Inf),
-                           labels = c("5-9", "10-19", "20-49", "50+"))
-table(model_df$stoerrelse)
+model_df$balancegruppe <- cut(model_df$balance,
+                              breaks = c(0, 5000, 20000, 100000, Inf),
+                              labels = c("0-5 mio.", "5-20 mio.", "20-100 mio.", "100+ mio."))
+table(model_df$balancegruppe)
 
-# Krydstabel: svarfordeling (rækker) i hver størrelsesgruppe (kolonner)
-kryds <- table(model_df$laan, model_df$stoerrelse)
+# Krydstabel: svarfordeling (rækker) i hver balancegruppe (kolonner)
+kryds <- table(model_df$laan, model_df$balancegruppe)
 kryds_pct <- round(100 * prop.table(kryds, margin = 2), 1)   # procent pr. gruppe
 kryds_pct
 
 # Likert-diagram (divergerende søjler): negative svar til venstre for 0,
 # positive til højre, og Neutrale delt på midten (halvt til hver side).
-p   <- kryds_pct                                     # procent pr. størrelsesgruppe
+p   <- kryds_pct                                     # procent pr. balancegruppe
 neg <- -rbind(p["Neutrale", ] / 2, p["Dårlige", ], p["Meget dårlige", ])   # minus = til venstre
 pos <-  rbind(p["Neutrale", ] / 2, p["Gode", ],    p["Meget gode", ])
 farver_likert <- c("darkred", "darkorange", "grey70", "steelblue", "forestgreen")
 
-par(mar = c(4, 7, 5, 1), las = 1)
+par(mar = c(4, 8, 5, 1), las = 1)
 barplot(neg, horiz = TRUE, col = farver_likert[3:1], border = "white",
-        xlim = c(-60, 115), axes = FALSE,
-        names.arg = paste(colnames(p), "ansatte"),
+        xlim = c(-70, 130), axes = FALSE,
+        names.arg = paste(colnames(p), "kr."),
         main = "Hvordan ser du mulighederne for at låne penge?")
 barplot(pos, horiz = TRUE, col = farver_likert[3:5], border = "white",
         add = TRUE, axes = FALSE, names.arg = rep("", 4))
