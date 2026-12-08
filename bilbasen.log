@@ -1,0 +1,37 @@
+2026-11-27 13:07:50 | Start 
+2026-11-27 13:15:32 | Hentet 2389 bilkort fra 79 sider 
+Warning message:
+Argument `groups` is deprecated, use `group` instead.  
+2026-11-27 13:15:32 | Nye: 585 | Ændrede: 409 | Solgte: 253 
+2026-11-28 06:00:02 | Start 
+2026-11-28 06:14:12 | Hentet 4493 bilkort fra 149 sider 
+2026-11-28 06:14:13 | Nye: 567 | Ændrede: 412 | Solgte: 259 
+[1] TRUE
+[1] 39
+[1] 39
+[1] 710
+2026-11-28 07:04:23 | Indsat: 39 forhandlere, 39 biler, 710 priser 
+2026-11-28 07:04:23 | Slut 
+nohup: ignoring input
+2026-11-29 10:13:11 | Start 
+2026-11-29 10:27:31 | Hentet 4492 bilkort fra 149 sider 
+2026-11-29 10:27:31 | Nye: 567 | Ændrede: 3 | Solgte: 3 
+nohup: ignoring input
+2026-11-29 10:36:27 | Start 
+2026-11-29 10:41:41 | Hentet 1553 bilkort fra 52 sider 
+2026-11-29 10:41:41 | Nye: 567 | Ændrede: 3 | Solgte: 2 
+[1] TRUE
+[1] 48
+[1] 567
+[1] 572
+2026-11-29 11:31:49 | Indsat: 48 forhandlere, 567 biler, 572 priser 
+2026-11-29 11:31:49 | Slut 
+2026-12-03 06:00:02 | Start 
+2026-12-03 06:05:19 | Hentet 1579 bilkort fra 53 sider 
+2026-12-03 06:05:20 | Nye: 115 | Ændrede: 164 | Solgte: 89 
+[1] TRUE
+[1] 11
+[1] 115
+[1] 368
+2026-12-03 06:15:28 | Indsat: 11 forhandlere, 115 biler, 368 priser 
+2026-12-03 06:15:28 | Slut 
